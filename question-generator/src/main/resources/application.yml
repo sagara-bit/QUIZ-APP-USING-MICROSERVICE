@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: questions-generator
+  data:
+    mongodb:
+      uri: mongodb://localhost:8083/questionsdb
+  profiles:
+    active: dev   # change to prod/qa as needed
+  config:
+    import: optional:configserver:http://localhost:9094
+  cloud:
+    function:
+      web:
+        path: "/functions"
+      definition: getQuizBinding
+    stream:
+      bindings:
+        getQuiZBinding-in-0:
+          destination: quiz-created
+          group: ${spring.application.name}
+        getQuizBinding-out-0:
+          destination: acknowledge-quiz
+          group: ${spring.application.name}
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+server:
+  port: 9097

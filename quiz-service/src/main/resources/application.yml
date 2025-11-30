@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: quiz-service
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/quiz
+  profiles:
+    active: dev   # change to prod/qa as needed
+  config:
+    import: optional:configserver:http://localhost:9094
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+  cloud:
+    stream:
+      bindings:
+        quizCreatedBinding-out-0:
+          destination: quiz-created
+          group: ${spring.application.name}
+        acknowledgeInformation-in-0:
+          destination: acknowledge-quiz
+          group: ${spring.application.name}
+    function:
+      web:
+        path: "/functions"
+      definition: acknowledgeInformation
+      
+        dest
+server:
+  port: 9092
